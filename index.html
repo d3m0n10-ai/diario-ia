@@ -1,38 +1,36 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EL TORRELAVEGA·CIBER — Edición Nº 001 · CLASIFICADO</title>
 <meta property="og:title" content="EL TORRELAVEGA·CIBER — Edición Nº 001">
-<meta property="og:description" content="El diario escrito por IA desde Cantabria. Nivel: NASA/NSA.">
+<meta property="og:description" content="Ciberseguridad, NSA, espacio y la sección especial de Torrelavega.">
 <style>
 :root{--bg:#05070a;--fg:#d7ffe9;--ac:#00ffa6;--ac2:#00d4ff;--mg:#ff2bd6;--rd:#ff3b3b;--pn:#0b1117;--ln:#12303a}
 body.light{--bg:#f1e8cf;--fg:#1a1a1a;--ac:#8b0f14;--ac2:#124a63;--mg:#6a1b5a;--rd:#b00;--pn:#e7dcbc;--ln:#b9a97c}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font:15px/1.55 "Courier New",ui-monospace,monospace;overflow-x:hidden;transition:background .4s,color .4s}
-#rain{position:fixed;inset:0;z-index:0;opacity:.22;pointer-events:none}
+#rain{position:fixed;inset:0;z-index:0;opacity:.2;pointer-events:none}
 body.light #rain{opacity:.05}
 .scan{position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 #ufos{position:fixed;inset:0;z-index:3;pointer-events:none}
 .wrap{position:relative;z-index:5;max-width:1180px;margin:0 auto;padding:0 16px 80px}
-#boot{position:fixed;inset:0;z-index:100;background:#000;color:#00ff9c;padding:30px;font-size:14px;white-space:pre-wrap;overflow:hidden}
+#boot{position:fixed;inset:0;z-index:100;background:#000;color:#00ff9c;padding:30px;font-size:14px;white-space:pre-wrap}
 #boot.off{display:none}
 .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:12px;padding:10px 0;border-bottom:1px solid var(--ln);color:var(--ac2)}
 .badge{border:1px solid var(--rd);color:var(--rd);padding:1px 8px;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
-h1.logo{font:900 clamp(30px,7vw,78px)/1 Georgia,"Times New Roman",serif;letter-spacing:-1px;text-align:center;margin:22px 0 4px;color:var(--fg);position:relative;text-shadow:0 0 18px var(--ac)}
+h1.logo{font:900 clamp(30px,7vw,78px)/1 Georgia,serif;text-align:center;margin:22px 0 4px;text-shadow:0 0 18px var(--ac);position:relative}
 h1.logo span{color:var(--mg)}
-h1.logo::before,h1.logo::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;opacity:.0}
+h1.logo::before,h1.logo::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;opacity:0}
 h1.logo.glitch::before{opacity:.8;color:var(--ac2);transform:translate(-4px,1px);clip-path:inset(10% 0 55% 0)}
 h1.logo.glitch::after{opacity:.8;color:var(--mg);transform:translate(4px,-1px);clip-path:inset(55% 0 10% 0)}
 .sub{text-align:center;color:var(--ac);font-size:13px;letter-spacing:3px}
 .ticker{margin:16px 0;border:1px solid var(--ln);background:var(--pn);overflow:hidden;white-space:nowrap}
 .ticker b{background:var(--rd);color:#fff;padding:3px 10px;position:relative;z-index:2}
-.ticker div{display:inline-block;padding-left:100%;animation:tk 60s linear infinite}
+.ticker div{display:inline-block;padding-left:100%;animation:tk 90s linear infinite}
 .ticker:hover div{animation-play-state:paused}
 @keyframes tk{to{transform:translateX(-100%)}}
 .hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
-.card{background:var(--pn);border:1px solid var(--ln);padding:10px 12px;position:relative}
+.card{background:var(--pn);border:1px solid var(--ln);padding:10px 12px}
 .card h4{font-size:11px;color:var(--ac2);letter-spacing:2px;margin-bottom:6px}
 .big{font-size:22px;color:var(--ac)}
 .bar{height:8px;background:#0006;border:1px solid var(--ln);margin-top:6px}
@@ -42,129 +40,128 @@ h1.logo.glitch::after{opacity:.8;color:var(--mg);transform:translate(4px,-1px);c
 .tab,.btn{background:var(--pn);color:var(--fg);border:1px solid var(--ln);padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;transition:.15s}
 .tab:hover,.btn:hover{border-color:var(--ac);color:var(--ac);box-shadow:0 0 10px var(--ac)}
 .tab.on{background:var(--ac);color:#000;border-color:var(--ac)}
+.tab.t-loc{border-color:var(--mg);color:var(--mg)}
+.tab.t-loc.on{background:var(--mg);color:#000}
 #q{flex:1;min-width:180px;background:#0008;border:1px solid var(--ac2);color:var(--fg);padding:7px 10px;font:inherit}
 body.light #q{background:#fff8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.news{background:var(--pn);border:1px solid var(--ln);padding:14px;cursor:pointer;position:relative;overflow:hidden;transition:.2s;animation:in .5s both}
+.news{background:var(--pn);border:1px solid var(--ln);padding:14px;cursor:pointer;transition:.2s;animation:in .5s both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .news:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 0 22px -4px var(--ac)}
 .news.hero{grid-column:1/-1;border-color:var(--rd)}
-.news.hero h2{font-size:clamp(22px,4vw,38px)}
+.news.hero h2{font-size:clamp(22px,4vw,36px)}
 .tag{font-size:11px;color:#000;background:var(--ac2);padding:1px 7px;display:inline-block;margin-bottom:6px}
 .news h2{font:700 19px/1.2 Georgia,serif;margin-bottom:6px}
-.meta{font-size:11px;color:var(--ac2);margin-top:8px;display:flex;justify-content:space-between}
-.lvl{color:var(--rd)}
-.red{background:var(--fg);color:var(--fg);cursor:help;transition:.3s;padding:0 3px}
-.red:hover{background:transparent;color:var(--rd)}
+.meta{font-size:11px;color:var(--ac2);margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+.lvl{color:var(--rd);white-space:nowrap}
+.loc{border:2px solid var(--mg);background:linear-gradient(135deg,#1b0716,#05070a);padding:16px;margin:10px 0 26px;box-shadow:0 0 30px -8px var(--mg)}
+body.light .loc{background:#e3d2b0}
+.loc h3{font:900 clamp(22px,4vw,34px)/1 Georgia,serif;color:var(--mg);letter-spacing:2px;margin-bottom:4px}
+.loc .sub2{font-size:12px;color:var(--ac2);margin-bottom:12px}
+.loc .news{border-color:var(--mg)}
+.loc .tag{background:var(--mg)}
 #reader{position:fixed;inset:0;z-index:60;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
 #reader.on{display:flex}
 .panel{background:var(--bg);border:1px solid var(--ac);max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 0 40px -5px var(--ac)}
-.panel h2{font:900 30px/1.1 Georgia,serif;margin:8px 0 12px}
+.panel h2{font:900 28px/1.1 Georgia,serif;margin:8px 0 12px}
 .panel p{margin:10px 0}
 .close{float:right}
+.srcl,.hint{font-size:11px;opacity:.75}
 #term{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#000e;border-top:1px solid var(--ac);padding:10px 16px;display:none;color:#00ff9c}
 #term.on{display:block}
 #tout{max-height:150px;overflow:auto;font-size:13px;white-space:pre-wrap;margin-bottom:6px}
-#tin{width:100%;background:none;border:0;outline:0;color:#00ff9c;font:inherit}
+#tin{width:90%;background:none;border:0;outline:0;color:#00ff9c;font:inherit}
 footer{margin-top:40px;text-align:center;font-size:12px;color:var(--ac2);border-top:1px solid var(--ln);padding-top:14px}
-.hint{font-size:11px;opacity:.7}
-.alert{position:fixed;top:14px;right:14px;z-index:90;background:var(--rd);color:#fff;padding:10px 14px;display:none;max-width:300px;font-size:13px;box-shadow:0 0 30px var(--rd)}
-@media(max-width:600px){.hud{grid-template-columns:1fr 1fr}}
+.alert{position:fixed;top:14px;right:14px;z-index:90;background:var(--rd);color:#fff;padding:10px 14px;display:none;max-width:300px;font-size:13px}
 </style></head><body>
 <canvas id="rain"></canvas><canvas id="ufos"></canvas><div class="scan"></div>
 <div id="boot"></div><div class="alert" id="alert"></div>
-
 <div class="wrap">
  <div class="top"><span>NIVEL: <span class="badge">TOP SECRET // NASA-NSA // CANTABRIA</span></span>
  <span id="clock">--:--:--</span><span>EDICIÓN Nº 001 · 4 DIC 2026</span>
  <span><button class="btn" id="inv">☀/☾ Invertir</button> <button class="btn" id="sfx">🔊 Sonido: OFF</button></span></div>
-
  <h1 class="logo" id="logo" data-t="EL TORRELAVEGA·CIBER">EL TORRELAVEGA<span>·</span>CIBER</h1>
  <div class="sub">EL DIARIO ESCRITO POR IA · DESDE EL CORAZÓN DE CANTABRIA</div>
-
  <div class="ticker"><b>ÚLTIMA HORA</b><div id="tk"></div></div>
-
  <div class="hud">
   <div class="card"><h4>NIVEL DE AMENAZA</h4><div class="big" id="thr">DEFCON 4</div><div class="bar"><i id="thrbar"></i></div></div>
-  <div class="card"><h4>OVNIS DETECTADOS</h4><div class="big" id="ufoc">0</div><div class="hint">clic en una nave para derribarla</div></div>
-  <div class="card"><h4>LECTORES ONLINE (simulado)</h4><div class="big" id="usr">0</div></div>
+  <div class="card"><h4>OVNIS</h4><div class="big" id="ufoc">0</div><div class="hint">clic en una nave para derribarla</div></div>
+  <div class="card"><h4>LECTORES (simulado)</h4><div class="big" id="usr">0</div></div>
   <div class="card"><h4>RADAR SECTOR TORRELAVEGA</h4><canvas id="radar" width="260" height="120"></canvas></div>
  </div>
-
  <div class="tools" id="tabs"></div>
- <div class="tools"><input id="q" placeholder="🔎 Buscar en el archivo clasificado… (pulsa / )"><button class="btn" id="rnd">🎲 Noticia al azar</button><button class="btn" id="termb">&gt;_ Terminal</button></div>
+ <div class="tools"><input id="q" placeholder="🔎 Buscar… (pulsa / )"><button class="btn" id="rnd">🎲 Al azar</button><button class="btn" id="termb">&gt;_ Terminal</button></div>
+ <div class="loc" id="locbox"><h3>★ SECCIÓN ESPECIAL · TORRELAVEGA ★</h3><div class="sub2">Lo que pasa en la ciudad, con fuentes.</div><div class="grid" id="locgrid"></div></div>
  <div class="grid" id="grid"></div>
- <footer>© 2026 El Torrelavega·Ciber · Contenido satírico y de ficción generado con IA. Los datos "clasificados" son inventados.<br>
- <span class="hint">Atajos: / buscar · T terminal · I invertir · U invocar OVNI · Konami: ↑↑↓↓←→←→BA</span></footer>
+ <footer>Resumen informativo elaborado con IA a partir de medios públicos (El País, ABC, Xataka, 20minutos, Europa Press, El Diario Montañés). Verifica siempre en la fuente original.<br>
+ <span class="hint">Atajos: / buscar · T terminal · I invertir · U OVNI · Konami: ↑↑↓↓←→←→BA</span></footer>
 </div>
-
 <div id="reader"><div class="panel" id="panel"></div></div>
 <div id="term"><div id="tout"></div><span>root@torrelavega:~# </span><input id="tin" autocomplete="off" spellcheck="false"></div>
-
 <script>
-/* ====== NOTICIAS (edita aquí: pega tus noticias base) ====== */
 const NEWS=[
-{id:1,cat:"CIBER",lvl:5,hero:true,t:"La IA ya escribe el periódico: ¿quién firma las noticias?",s:"Una redacción sin sueño, sin café y sin sindicato publica la Edición Nº 001 desde Cantabria.",b:["Desde la madrugada del 4 de diciembre, un sistema de inteligencia artificial redacta, titula y maqueta este diario sin intervención humana en la mesa de redacción.","Fuentes del propio sistema aseguran que <span class='red'>el director humano solo pulsa ENTER</span> y que la línea editorial es 'ser útil, sin inventar demasiado'.","El debate está servido: ¿quién responde cuando una máquina se equivoca? De momento, el pie de página lo deja claro: contenido satírico generado con IA."]},
-{id:2,cat:"OVNI",lvl:4,t:"Avistan una nave sobre la cuenca del Besaya",s:"Luces verdes, cero ruido y una vaca muy educada que no quiso declarar.",b:["Vecinos de varios barrios describen un objeto triangular que se movió 'como si el cielo fuera un tablero de ajedrez'.","La Guardia Civil <span class='red'>no comenta nada oficialmente</span>. Un bar cercano ya vende el 'Bocadillo Extraterrestre'.","Aviso: noticia de ficción. Ningún avistamiento ha sido confirmado."]},
-{id:3,cat:"CIBER",lvl:3,t:"Operación Contraseña123: el eslabón débil sigue siendo el humano",s:"Auditoría ficticia revela que el 71% de las claves es el nombre del perro.",b:["Un equipo de 'hackers de sofá' demuestra que el 71% de las contraseñas son variaciones de 'Toby2024'.","Recomendación seria: gestor de contraseñas, 2FA con app o llave física y cero reutilización.","Se aconseja no contestar a mensajes que prometen herencias de príncipes digitales."]},
-{id:4,cat:"ESPACIO",lvl:4,t:"La NASA (en esta realidad) pide perdón por responder tarde a un correo",s:"El asunto: 'Re: Re: Re: Contacto con civilizaciones'.",b:["Documentos ficticios revelan que la agencia tardó 11 semanas en contestar a un saludo alienígena.","Un portavoz imaginario admite: <span class='red'>'Estábamos de reunión'</span>.","Los extraterrestres respondieron con un pulgar arriba en 14 dimensiones."]},
-{id:5,cat:"LOCAL",lvl:2,t:"Torrelavega estrena el semáforo con conciencia propia",s:"Se pone en verde solo cuando le caes bien.",b:["El semáforo experimental, programado en Rust por un becario, evalúa 'el ánimo del peatón'.","Los vecinos piden que al menos entienda el chubasquero.","Prueba piloto de dos semanas. Si sale mal, se reinicia."]},
-{id:6,cat:"NSA",lvl:5,t:"Informe filtrado: la NSA lee tus mensajes… y le aburren",s:"Un analista ficticio pide cambiar de turno tras 4.000 'jajajaja'.",b:["Según un documento inventado, el 93% de los mensajes interceptados son memes y audios de 3 minutos.","El analista Dave (<span class='red'>apellido censurado</span>) solicita trasladarse al departamento de palomas mensajeras.","Se recomienda cifrado de extremo a extremo; para el humor, no hay cifrado posible."]},
-{id:7,cat:"ESPACIO",lvl:3,t:"Marte nos manda una postal: 'Aquí hace frío, vengan con abrigo'",s:"Un rover de ficción envía selfies con filtro retro.",b:["La imagen muestra polvo, rocas y un cartel que dice 'WiFi gratis (sin señal)'.","Los ingenieros afirman que el rover 'tiene más fotos que seguidores'.","Próxima misión: instalar una cafetería con vistas."]},
-{id:8,cat:"CIBER",lvl:4,t:"Guía rápida: cómo no caer en el phishing de esta semana",s:"Cinco señales para detectar un correo trampa antes de hacer clic.",b:["1) Urgencia artificial. 2) Remitente raro. 3) Enlaces que no coinciden. 4) Faltas extrañas. 5) Piden datos que ya deberían tener.","Pasa el ratón por encima del enlace antes de pulsar y, si dudas, entra tú a la web escribiendo la dirección.","Si ya picaste: cambia contraseñas, activa 2FA y avisa a tu banco."]},
-{id:9,cat:"OVNI",lvl:5,t:"ÁREA 33: el hangar que no sale en Google Maps (porque es una cabaña)",s:"Investigación ficticia a una cabaña con antenas y mucho misterio.",b:["Un equipo de investigación encontró cables, un termo de café y una nota: 'Vuelvo en 5 min'.","Las antenas resultaron ser un tendedero. <span class='red'>O eso quieren que creas</span>.","Se pide calma. Y que alguien recoja la ropa."]}
+{id:1,cat:"CIBER",lvl:5,hero:true,src:"El País · 01 dic 2026",t:"Reino Unido y Canadá denuncian ciberataques con IA a sus sistemas públicos",s:"“El mundo se acerca a un peligroso punto de inflexión”, advierten. Suiza ya confirmó cinco ataques con IA contra empresas e infraestructuras críticas.",b:["Reino Unido y Canadá han denunciado ciberataques con inteligencia artificial contra sus sistemas públicos. Canadá advierte de que un posible ataque con IA podría desconectar webs y servicios públicos.","En Reino Unido, un ataque informático dejó fuera de servicio los sistemas de pensiones y prestaciones sociales; el Gobierno británico asegura que por ahora «no hay pruebas» de pérdida de datos personales.","Suiza confirma cinco ciberataques con IA contra empresas e infraestructuras críticas. En Europa, los hackeos detectados han subido cerca de un 40% en un año, según ABC."]},
+{id:2,cat:"NSA",lvl:5,src:"Xataka · El País · 03 dic 2026",t:"La NSA pide migrar «inmediatamente» a criptografía poscuántica",s:"Apple, OpenAI, Anthropic y otras tecnológicas están de acuerdo. EEUU urge cambiar el encriptado de Internet.",b:["La NSA ha pedido migrar de forma inmediata a una criptografía poscuántica, y varias tecnológicas, entre ellas Apple, OpenAI y Anthropic, coinciden en la urgencia.","El País resume el aviso así: Estados Unidos y las grandes tecnológicas urgen a cambiar el encriptado de Internet por un avance de la IA que amenaza la seguridad.","Qué significa: lo que hoy se cifra podría ser descifrable mañana. Quien proteja datos de larga vida (salud, finanzas, administración) debe preguntar ya a sus proveedores por su plan de migración."]},
+{id:3,cat:"CIBER",lvl:4,src:"ABC · Computer Hoy",t:"Sanitas confirma un ciberataque: DNI y datos médicos expuestos",s:"La aseguradora alerta de un «riesgo alto de fraude». El ataque fue el 24 de noviembre.",b:["Sanitas ha confirmado un ciberataque que dejó al descubierto DNI y datos médicos de clientes. La compañía alerta de que los criminales pueden usar esa información para lanzar ataques de phishing e ingeniería social.","Qué hacer: desconfía de llamadas, SMS y correos que citen tus datos o tu póliza, no pulses enlaces y llama tú al número oficial.","Si eres cliente, vigila movimientos bancarios y comunicaciones inesperadas durante las próximas semanas."]},
+{id:4,cat:"CIBER",lvl:4,src:"Xataka · 20minutos",t:"Mal mes para los gestores de contraseñas: 1Password y pCloud Pass",s:"1Password confirma el hackeo, pero asegura que no accedieron a las cajas fuertes. pCloud avisó de un dispositivo desconocido llamado «pd».",b:["Tras el ataque a 1Password, pCloud también ha sufrido un ciberataque. Algunos usuarios de pCloud Pass recibieron avisos de que un dispositivo desconocido, llamado «pd», se había conectado a su cuenta. La plataforma reconoce que algunas direcciones de correo quedaron expuestas y que se hicieron intentos de acceso.","1Password afirma que los atacantes no lograron acceder a las cajas fuertes de los usuarios.","Recomendación: activa la verificación en dos pasos (idealmente con llave física o app), revisa los dispositivos conectados a tu cuenta y cambia la clave maestra si recibes avisos raros."]},
+{id:5,cat:"CIBER",lvl:4,src:"Xataka · El País",t:"Hackean neveras de supermercados europeos: Francia señala un responsable",s:"Bélgica apunta a Irán. Pérdidas millonarias por alimentos frescos y congelados estropeados.",b:["Los ciberataques a frigoríficos de supermercados en Bélgica, Suecia y Francia han dado la vuelta al mundo. Un ciberataque estropeó alimentos frescos y congelados de varios supermercados de Francia, con pérdidas millonarias.","Francia acaba de señalar a un responsable y Bélgica también apunta a Irán, según la prensa. El País advierte de que la segunda oleada de hackeos avisa de los riesgos que vienen.","La lección: los equipos industriales conectados (refrigeración, climatización) son infraestructura crítica aunque parezcan simples electrodomésticos."]},
+{id:6,cat:"NSA",lvl:5,src:"El País · 20minutos",t:"Oleada de ataques golpea a organismos sensibles de EEUU",s:"Fuerza Aérea, un sistema no clasificado de la CIA y el Departamento de Agricultura, entre los afectados.",b:["Un ciberataque vulneró la principal plataforma informática de las Fuerzas Aéreas de EEUU y volvió a cuestionar la seguridad de las infraestructuras estratégicas del país.","El País también informó (24 nov) de un ciberataque a un sistema no clasificado de la CIA, confirmado a AP por una persona familiarizada con el incidente bajo anonimato.","El Departamento de Agricultura de EEUU sufrió otro ataque que, según 20minutos, amenaza la seguridad alimentaria del país."]},
+{id:7,cat:"CIBER",lvl:3,src:"Computer Hoy",t:"TZRat: el malware de Android que se hace pasar por Google Chrome",s:"Roba contraseñas, espía la pantalla y puede controlar el móvil de forma remota.",b:["Investigadores han descubierto TZRat, un malware para Android que se hace pasar por Google Chrome, roba contraseñas, espía la pantalla y puede controlar el móvil a distancia.","Cómo protegerte: instala apps solo desde Google Play, revisa permisos (accesibilidad, superposición de pantalla) y desconfía de «actualizaciones de Chrome» que lleguen por enlaces o mensajes."]},
+{id:8,cat:"CIBER",lvl:3,src:"20minutos · Computer Hoy",t:"LaLiga, Pelayo, Foxconn, Turnitin: la lista de brechas de la semana",s:"Datos personales de aficionados, clientes con IBAN y 55 GB que los atacantes dicen haber robado.",b:["LaLiga confirma un ciberataque con robo de datos personales de aficionados registrados en una plataforma.","La aseguradora Pelayo sufre otro ataque que afecta a datos de clientes, incluyendo información de pólizas y el IBAN registrado.","Foxconn: los atacantes aseguran haber robado 55 GB de información (afirmación de los atacantes, no verificada). Turnitin confirmó acceso no autorizado a sus sistemas durante casi dos meses."]},
+{id:9,cat:"CIBER",lvl:3,src:"20minutos",t:"Detenido en Burgos un hombre ligado a un grupo ciberterrorista prorruso",s:"La Policía Nacional frustra su implantación en España.",b:["La Policía Nacional ha frustrado la implantación en España de un grupo ciberterrorista prorruso y ha detenido a un hombre en Burgos, según recoge 20minutos.","Los detalles de la investigación no estaban ampliados en el resumen consultado; la pieza se actualizará si hay más información oficial."]},
+{id:10,cat:"ESPACIO",lvl:2,src:"Las Provincias · NCR Noticias",t:"La NASA presenta BridgeRNA, una IA de código abierto para analizar genes",s:"Modelo fundacional de aprendizaje automático para investigar enfermedades humanas.",b:["Científicos de la NASA han presentado formalmente BridgeRNA, un modelo fundacional de aprendizaje automático de código abierto pensado para analizar información biológica y facilitar investigaciones sobre enfermedades humanas.","La agencia publicó el modelo y su código para que la comunidad científica pueda utilizarlo."]},
+{id:101,cat:"TORRELAVEGA",lvl:1,hero:true,src:"Europa Press",t:"Torrelavega enciende la Navidad: árbol de 14 metros en la Plaza Mayor",s:"Luces el 4 de diciembre, pista de hielo, mercado y Parque Torrenavidad.",b:["Torrelavega encenderá las luces de Navidad el 4 de diciembre en la Plaza Mayor, donde ha instalado un árbol de 14 metros.","La ciudad inaugura la Navidad con la pista de hielo, el mercado y el Parque Torrenavidad. El X concurso de decoración de viviendas «La Luz de la Navidad en Torrelavega» repartirá 1.100 euros en premios."]},
+{id:102,cat:"TORRELAVEGA",lvl:1,src:"El Diario Montañés",t:"Gilda Fest: la Plaza de Abastos se reinventa este fin de semana",s:"Gastronomía el viernes y jornada completa de música y gildas el sábado.",b:["La Plaza de Abastos de Torrelavega acoge el festival gastronómico y musical Gilda Fest. La propuesta se inaugura el viernes y ofrece el sábado una jornada completa de gastronomía y conciertos."]},
+{id:103,cat:"TORRELAVEGA",lvl:3,src:"El Diario Montañés",t:"El cierre del acceso a la A-8 por Sniace trastoca el tráfico",s:"Desvíos por Sierrapando o Ganzo, sin aviso previo, desde la noche del martes.",b:["Los trabajos obligan desde la noche del martes a los conductores a desviarse por Sierrapando o Ganzo sin un aviso previo, según El Diario Montañés.","Consejo: sal con margen y consulta el estado del tráfico antes de moverte."]},
+{id:104,cat:"TORRELAVEGA",lvl:2,src:"El Diario Montañés",t:"Zona azul gratuita: mucha rotación y dudas en el primer día con multas",s:"El nuevo sistema arranca con control sancionador.",b:["El primer día con multas en la zona azul gratuita de Torrelavega dejó mucha rotación de vehículos y dudas entre los conductores, según El Diario Montañés."]},
+{id:105,cat:"TORRELAVEGA",lvl:3,src:"El Diario Montañés · Europa Press",t:"Sierrallana: cinco días para ingresar en prisión voluntariamente",s:"La jueza ordenará la detención de las cuatro trabajadoras de Anatomía Patológica si no se presentan.",b:["La jueza da cinco días a las condenadas de Sierrallana para ingresar en prisión de forma voluntaria. La resolución indica que se ordenará su detención si las cuatro trabajadoras de Anatomía Patológica no responden por iniciativa propia.","Por otra parte, según Europa Press, el PSOE de Torrelavega se quedó solo en el Pleno al reprobar a Pascual por la gestión de Sierrallana."]},
+{id:106,cat:"TORRELAVEGA",lvl:4,src:"Democrata.es",t:"Macrooperación policial: prisión sin fianza para seis de los 33 detenidos",s:"Operativo en Torrelavega y en el vecino municipio de Cartes.",b:["El juzgado de Primera Instancia nº 1 de Torrelavega ha decretado prisión provisional sin fianza para seis de los detenidos en la macrooperación policial desarrollada en la ciudad y en Cartes. En total fueron 33 los arrestados."]},
+{id:107,cat:"TORRELAVEGA",lvl:1,src:"El Diario Montañés · Europa Press",t:"El plan de asfaltado supera el ecuador con medio millón en mejoras",s:"Los operarios trabajan en Virgen Grande y esta semana llegó a Ganzo.",b:["El plan de asfaltado de Torrelavega supera el ecuador con medio millón de euros en mejoras para los viales. Esta semana llegó a Ganzo con el asfaltado de dos calles."]},
+{id:108,cat:"TORRELAVEGA",lvl:1,src:"Europa Press",t:"Agenda cultural: títeres desde el 6 de diciembre y Festival de Invierno en enero",s:"IV Festival de Títeres y Objetos: cinco espectáculos hasta el 3 de enero.",b:["El IV Festival de Títeres y Objetos ofrecerá cinco espectáculos del 6 de diciembre al 3 de enero.","El 38 Festival de Invierno de Torrelavega tendrá 24 espectáculos y 27 funciones del 9 de enero al 27 de febrero, con Lola Herrera, María Adánez, Dafne Fernández, Ángel Ruiz y Natalia Dicenta.","La Tecnoteca amplía sus actividades en el puente con un taller de impresión 3D y videojuegos."]},
+{id:109,cat:"TORRELAVEGA",lvl:2,src:"Europa Press · Democrata.es",t:"Industria y trenes: Bondalti, Las Excavadas y la vía a Santander",s:"Inversión, un proyecto regional pendiente y Adif licita proyectos de doble vía.",b:["Bondalti inauguró nuevas oficinas en su planta de Torrelavega, donde opera desde 2019 y ha invertido casi 60 millones de euros.","El Gobierno de Cantabria confía en aprobar entre diciembre y enero el PSIR Las Excavadas-Bisalia, según el consejero Eduardo Arasti.","ADIF licita la redacción de los proyectos para duplicar la red Torrelavega-Santander y cubrir las vías en Camargo."]},
+{id:110,cat:"TORRELAVEGA",lvl:2,src:"eldiariocantabria · Europa Press",t:"CSIF denuncia «bloqueo» en la plantilla municipal; la Cámara debate el comercio en la era de la IA",s:"Calendarios laborales sin negociar y compromisos pendientes con la Policía Local.",b:["CSIF Cantabria denuncia la «situación de bloqueo» de la plantilla del Ayuntamiento por la falta de negociación, incumplimientos y ausencia de planificación. A menos de un mes del fin de año siguen sin negociarse los calendarios laborales.","Por otro lado, Cantabria y la Cámara de Torrelavega impulsan un debate colectivo sobre el futuro del comercio en la era de la IA."]}
 ];
-const CATS=["TODO",...new Set(NEWS.map(n=>n.cat))];
+
+const CATS=["TODO","CIBER","NSA","ESPACIO","TORRELAVEGA"];
 let cat="TODO",sound=false,ufoN=0;
 const $=s=>document.querySelector(s);
-
-/* ===== BOOT ===== */
-const bootLines=["[ OK ] Cargando kernel TORRELAVEGA-OS 6.6","[ OK ] Montando /dev/noticias","[ OK ] Cifrado AES-256 ........ ACTIVO","[ OK ] Enlace satelital NASA-NSA ... SIMULADO","[WARN] Detectadas 3 naves no identificadas","[ OK ] Redactor IA ............ ONLINE","> ACCESO CONCEDIDO · BIENVENIDO, AGENTE"];
-let bi=0,bt="";(function bo(){if(bi<bootLines.length){bt+=bootLines[bi++]+"\n";$("#boot").textContent=bt;setTimeout(bo,260)}else setTimeout(()=>$("#boot").classList.add("off"),500)})();
+const bootLines=["[ OK ] Cargando kernel TORRELAVEGA-OS","[ OK ] Montando /dev/noticias","[ OK ] Cifrado AES-256 ... ACTIVO","[ OK ] Enlace NASA-NSA ... SIMULADO","[WARN] Detectadas naves no identificadas","[ OK ] Redactor IA ... ONLINE","> ACCESO CONCEDIDO"];
+let bi=0,bt="";(function bo(){if(bi<bootLines.length){bt+=bootLines[bi++]+"\n";$("#boot").textContent=bt;setTimeout(bo,240)}else setTimeout(()=>$("#boot").classList.add("off"),400)})();
 $("#boot").onclick=()=>$("#boot").classList.add("off");
-
-/* ===== UI ===== */
+function card(n,i){return `<div class="news ${n.hero?'hero':''}" style="animation-delay:${i*50}ms" onclick="openN(${n.id})"><span class="tag">${n.cat}</span><h2>${n.t}</h2><p>${n.s}</p><div class="meta"><span>${n.src||''}</span><span class="lvl">IMPACTO ${"▮".repeat(n.lvl)}${"▯".repeat(5-n.lvl)}</span></div></div>`}
 function render(){
  const q=$("#q").value.toLowerCase();
- const list=NEWS.filter(n=>(cat==="TODO"||n.cat===cat)&&(n.t+n.s+n.b.join(" ")).toLowerCase().includes(q));
- $("#grid").innerHTML=list.map((n,i)=>`<div class="news ${n.hero?'hero':''}" style="animation-delay:${i*60}ms" onclick="openN(${n.id})"><span class="tag">${n.cat}</span><h2>${n.t}</h2><p>${n.s}</p><div class="meta"><span>Nº ${String(n.id).padStart(3,'0')}</span><span class="lvl">AMENAZA ${"▮".repeat(n.lvl)}${"▯".repeat(5-n.lvl)}</span></div></div>`).join("")||"<p>&gt; Sin resultados. Intenta con otro código.</p>";
+ const f=n=>(n.t+n.s+n.b.join(" ")).toLowerCase().includes(q);
+ const loc=NEWS.filter(n=>n.cat==="TORRELAVEGA"&&f(n)&&(cat==="TODO"||cat==="TORRELAVEGA"));
+ const gen=NEWS.filter(n=>n.cat!=="TORRELAVEGA"&&f(n)&&(cat==="TODO"||n.cat===cat));
+ $("#locbox").style.display=loc.length?"block":"none";
+ $("#locgrid").innerHTML=loc.map(card).join("");
+ $("#grid").innerHTML=gen.map(card).join("")||(loc.length?"":"<p>&gt; Sin resultados.</p>");
 }
-function tabs(){$("#tabs").innerHTML=CATS.map(c=>`<button class="tab ${c===cat?'on':''}" onclick="cat='${c}';tabs();render();beep(500)">${c}</button>`).join("")}
+function tabs(){$("#tabs").innerHTML=CATS.map(c=>`<button class="tab ${c==='TORRELAVEGA'?'t-loc':''} ${c===cat?'on':''}" onclick="cat='${c}';tabs();render();beep(500)">${c==='TORRELAVEGA'?'★ TORRELAVEGA':c}</button>`).join("")}
 function openN(id){const n=NEWS.find(x=>x.id===id);beep(700);
- $("#panel").innerHTML=`<button class="btn close" onclick="closeN()">✕ Cerrar</button><span class="tag">${n.cat}</span><h2>${n.t}</h2><div class="hint">Nivel de amenaza ${n.lvl}/5 · Pasa el ratón por el texto tachado para desclasificar</div>${n.b.map(p=>`<p>${p}</p>`).join("")}<hr style="border-color:var(--ln);margin:14px 0"><button class="btn" onclick="navigator.clipboard.writeText(location.href+'#n${n.id}');alert2('Enlace copiado')">📋 Copiar enlace</button> <button class="btn" onclick="speak(${n.id})">🗣 Leer en voz alta</button>`;
+ $("#panel").innerHTML=`<button class="btn close" onclick="closeN()">✕ Cerrar</button><span class="tag">${n.cat}</span><h2>${n.t}</h2><div class="hint">Fuente: ${n.src||"—"} · Impacto ${n.lvl}/5</div>${n.b.map(p=>`<p>${p}</p>`).join("")}<div class="srcl">Resumen redactado con IA a partir de medios públicos. Verifica en la fuente original.</div><hr style="border-color:var(--ln);margin:14px 0"><button class="btn" onclick="navigator.clipboard.writeText(location.href.split('#')[0]+'#n${n.id}');alert2('Enlace copiado')">📋 Copiar enlace</button> <button class="btn" onclick="speak(${n.id})">🗣 Leer en voz alta</button>`;
  $("#reader").classList.add("on");location.hash="n"+id}
-function closeN(){$("#reader").classList.remove("on");history.replaceState(0,"",location.pathname)}
+function closeN(){$("#reader").classList.remove("on");speechSynthesis.cancel();history.replaceState(0,"",location.pathname)}
 $("#reader").onclick=e=>{if(e.target.id==="reader")closeN()};
-function speak(id){const n=NEWS.find(x=>x.id===id);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(n.t+". "+n.b.join(" ").replace(/<[^>]+>/g,""));u.lang="es-ES";speechSynthesis.speak(u)}
+function speak(id){const n=NEWS.find(x=>x.id===id);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(n.t+". "+n.b.join(" "));u.lang="es-ES";speechSynthesis.speak(u)}
 function alert2(m){const a=$("#alert");a.textContent=m;a.style.display="block";setTimeout(()=>a.style.display="none",2800)}
 $("#q").oninput=render;
 $("#inv").onclick=()=>{document.body.classList.toggle("light");beep(300)};
 $("#rnd").onclick=()=>openN(NEWS[Math.random()*NEWS.length|0].id);
 $("#sfx").onclick=()=>{sound=!sound;$("#sfx").textContent="🔊 Sonido: "+(sound?"ON":"OFF");beep(900)};
-$("#tk").innerHTML=NEWS.map(n=>"⚠ "+n.t).join("   ★   ");
-
-/* ===== SONIDO ===== */
+$("#tk").innerHTML=NEWS.filter(n=>n.lvl>=3||n.cat==="TORRELAVEGA").map(n=>"⚠ "+n.t).join("   ★   ");
 let AC;function beep(f=600,d=.08){if(!sound)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
-
-/* ===== RELOJ / HUD ===== */
 setInterval(()=>{$("#clock").textContent=new Date().toLocaleTimeString("es-ES")+" CET"},1000);
 let thr=30;setInterval(()=>{thr=Math.max(5,Math.min(100,thr+(Math.random()*30-14)));$("#thrbar").style.width=thr+"%";const d=thr>80?1:thr>60?2:thr>40?3:thr>20?4:5;$("#thr").textContent="DEFCON "+d;$("#thr").style.color=d<3?"var(--rd)":"var(--ac)"},1800);
 let us=137;setInterval(()=>{us=Math.max(40,us+(Math.random()*14-6)|0);$("#usr").textContent=us},1500);
-
-/* ===== LLUVIA MATRIX ===== */
-const rc=$("#rain"),rx=rc.getContext("2d");let cols,drops;
-function rs(){rc.width=innerWidth;rc.height=innerHeight;cols=Math.floor(rc.width/16);drops=Array(cols).fill(1)}rs();addEventListener("resize",rs);
-setInterval(()=>{rx.fillStyle="rgba(0,0,0,.08)";rx.fillRect(0,0,rc.width,rc.height);rx.fillStyle="#00ff9c";rx.font="15px monospace";
- drops.forEach((y,i)=>{rx.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,y*16);drops[i]=y*16>rc.height&&Math.random()>.975?0:y+1})},50);
-
-/* ===== RADAR ===== */
+const rc=$("#rain"),rx=rc.getContext("2d");let drops;
+function rs(){rc.width=innerWidth;rc.height=innerHeight;drops=Array(Math.floor(rc.width/16)).fill(1)}rs();addEventListener("resize",rs);
+setInterval(()=>{rx.fillStyle="rgba(0,0,0,.08)";rx.fillRect(0,0,rc.width,rc.height);rx.fillStyle="#00ff9c";rx.font="15px monospace";drops.forEach((y,i)=>{rx.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,y*16);drops[i]=y*16>rc.height&&Math.random()>.975?0:y+1})},50);
 const rd=$("#radar"),rdx=rd.getContext("2d");let ang=0,blips=[{a:1,r:.5},{a:3.6,r:.7},{a:5,r:.35}];
-setInterval(()=>{const w=rd.width,h=rd.height,cx=w/2,cy=h/2,R=h/2-4;rdx.fillStyle="rgba(0,10,5,.25)";rdx.fillRect(0,0,w,h);rdx.strokeStyle="#00ff9c55";[1,.66,.33].forEach(k=>{rdx.beginPath();rdx.arc(cx,cy,R*k,0,7);rdx.stroke()});
- rdx.strokeStyle="#00ff9c";rdx.beginPath();rdx.moveTo(cx,cy);rdx.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);rdx.stroke();
+setInterval(()=>{const w=rd.width,h=rd.height,cx=w/2,cy=h/2,R=h/2-4;rdx.fillStyle="rgba(0,10,5,.25)";rdx.fillRect(0,0,w,h);rdx.strokeStyle="#00ff9c55";[1,.66,.33].forEach(k=>{rdx.beginPath();rdx.arc(cx,cy,R*k,0,7);rdx.stroke()});rdx.strokeStyle="#00ff9c";rdx.beginPath();rdx.moveTo(cx,cy);rdx.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);rdx.stroke();
  blips.forEach(b=>{if(Math.abs(((ang-b.a+9.4247)%6.2832)-3.14)>3)return;rdx.fillStyle="#ff3b3b";rdx.beginPath();rdx.arc(cx+Math.cos(b.a)*R*b.r,cy+Math.sin(b.a)*R*b.r,3,0,7);rdx.fill()});
  ang=(ang+.07)%6.2832;if(Math.random()<.01)blips.push({a:Math.random()*6.28,r:Math.random()*.9});if(blips.length>7)blips.shift()},60);
-
-/* ===== NAVES ALIENÍGENAS ===== */
 const uc=$("#ufos"),ux=uc.getContext("2d");let ufos=[],boom=[];
 function us2(){uc.width=innerWidth;uc.height=innerHeight}us2();addEventListener("resize",us2);
 function spawn(){const dir=Math.random()<.5?1:-1;ufos.push({x:dir>0?-60:uc.width+60,y:60+Math.random()*(uc.height*.55),v:dir*(1.2+Math.random()*2),ph:Math.random()*6,s:.7+Math.random()*.8,beam:Math.random()<.4});beep(200,.2)}
@@ -173,50 +170,33 @@ function drawU(u){ux.save();ux.translate(u.x,u.y+Math.sin(u.ph)*8);ux.scale(u.s,
  ux.fillStyle="#7dffd0";ux.beginPath();ux.ellipse(0,-8,16,12,0,Math.PI,0);ux.fill();
  ux.fillStyle="#9aa8b0";ux.beginPath();ux.ellipse(0,2,44,10,0,0,7);ux.fill();
  ux.fillStyle="#ff2bd6";[-28,-10,10,28].forEach(x=>{ux.beginPath();ux.arc(x,3,2.6,0,7);ux.fill()});ux.restore()}
-setInterval(()=>{ux.clearRect(0,0,uc.width,uc.height);
- ufos.forEach(u=>{u.x+=u.v;u.ph+=.08;drawU(u)});
- ufos=ufos.filter(u=>u.x>-120&&u.x<uc.width+120);
+setInterval(()=>{ux.clearRect(0,0,uc.width,uc.height);ufos.forEach(u=>{u.x+=u.v;u.ph+=.08;drawU(u)});ufos=ufos.filter(u=>u.x>-120&&u.x<uc.width+120);
  boom.forEach(b=>{ux.strokeStyle=`rgba(255,${b.r*2},0,${1-b.r/60})`;ux.lineWidth=3;ux.beginPath();ux.arc(b.x,b.y,b.r,0,7);ux.stroke();b.r+=3});boom=boom.filter(b=>b.r<60);
  $("#ufoc").textContent=ufos.length+" ("+ufoN+" derribados)"},30);
 setInterval(()=>{if(ufos.length<3)spawn()},6000);spawn();
-addEventListener("click",e=>{ufos.forEach((u,i)=>{if(Math.abs(e.clientX-u.x)<50*u.s&&Math.abs(e.clientY-u.y)<25*u.s){boom.push({x:u.x,y:u.y,r:5});ufos.splice(i,1);ufoN++;beep(120,.25);alert2("💥 Nave derribada. La NASA lo negará.")}})});
-
-/* ===== TERMINAL ===== */
+addEventListener("click",e=>{ufos.forEach((u,i)=>{if(Math.abs(e.clientX-u.x)<50*u.s&&Math.abs(e.clientY-u.y)<25*u.s){boom.push({x:u.x,y:u.y,r:5});ufos.splice(i,1);ufoN++;beep(120,.25);alert2("💥 Nave derribada.")}})});
 const tout=$("#tout"),tin=$("#tin");
 function tp(s){tout.textContent+=s+"\n";tout.scrollTop=1e9}
-const CMD={
- help:()=>"comandos: help, ls, cat <id>, search <txt>, ufo, scan, hack, matrix, invert, sound, clear, exit",
+const CMD={help:()=>"help, ls, cat <id>, search <txt>, loc, ufo, scan, hack, invert, sound, clear, exit",
  ls:()=>NEWS.map(n=>`${n.id}  [${n.cat}]  ${n.t}`).join("\n"),
  cat:a=>{const n=NEWS.find(x=>x.id==a);if(!n)return"no existe";openN(n.id);return"abriendo "+n.id},
  search:a=>{$("#q").value=a;render();return"filtrando: "+a},
- ufo:()=>{spawn();spawn();return"👽 invocando naves..."},
- scan:()=>"escaneando sector 33T... objetos: "+(blips.length)+" · amenaza: "+Math.round(thr)+"%",
- hack:()=>{let i=0;const iv=setInterval(()=>{tp("ACCEDIENDO NASA.GOV ... "+(i+=20)+"% "+(Math.random()*1e9|0).toString(16));if(i>=100){clearInterval(iv);tp("ACCESO DENEGADO. Es broma: todo es ficción 😄")}},300);return"iniciando intrusión (simulada)"},
- matrix:()=>{rx.fillStyle="#fff";rx.fillRect(0,0,rc.width,rc.height);return"despierta, Neo"},
+ loc:()=>{cat="TORRELAVEGA";tabs();render();return"sección Torrelavega"},
+ ufo:()=>{spawn();spawn();return"invocando naves..."},
+ scan:()=>"objetos: "+blips.length+" · amenaza: "+Math.round(thr)+"%",
+ hack:()=>{let i=0;const iv=setInterval(()=>{tp("ACCEDIENDO ... "+(i+=20)+"% "+(Math.random()*1e9|0).toString(16));if(i>=100){clearInterval(iv);tp("ACCESO DENEGADO (simulación)")}},300);return"intrusión simulada"},
  invert:()=>{document.body.classList.toggle("light");return"ok"},
  sound:()=>{$("#sfx").click();return"ok"},
  clear:()=>{tout.textContent="";return""},
- exit:()=>{$("#term").classList.remove("on");return""}
-};
+ exit:()=>{$("#term").classList.remove("on");return""}};
 tin.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const v=tin.value.trim();tin.value="";tp("# "+v);const[c,...r]=v.split(" ");const f=CMD[c];const o=f?f(r.join(" ")):(v?"comando no encontrado: "+c:"");if(o)tp(o);beep(800)});
 function togT(){$("#term").classList.toggle("on");if($("#term").classList.contains("on")){tin.focus();if(!tout.textContent)tp("TORRELAVEGA-OS · escribe 'help'")}}
 $("#termb").onclick=togT;
-
-/* ===== TECLADO / EASTER EGG ===== */
 const K=[38,38,40,40,37,39,37,39,66,65];let ki=0;
-addEventListener("keydown",e=>{
- if(e.target.tagName==="INPUT")return;
- if(e.key==="/"){e.preventDefault();$("#q").focus()}
- else if(e.key==="t"||e.key==="T")togT();
- else if(e.key==="i"||e.key==="I")$("#inv").click();
- else if(e.key==="u"||e.key==="U")spawn();
- else if(e.key==="Escape")closeN();
- ki=e.keyCode===K[ki]?ki+1:0;if(ki===K.length){ki=0;for(let i=0;i<12;i++)setTimeout(spawn,i*150);alert2("🛸 INVASIÓN ACTIVADA")}
-});
-
-/* ===== GLITCH TÍTULO ===== */
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
+ if(e.key==="/"){e.preventDefault();$("#q").focus()}else if(e.key==="t"||e.key==="T")togT();else if(e.key==="i"||e.key==="I")$("#inv").click();else if(e.key==="u"||e.key==="U")spawn();else if(e.key==="Escape")closeN();
+ ki=e.keyCode===K[ki]?ki+1:0;if(ki===K.length){ki=0;for(let i=0;i<12;i++)setTimeout(spawn,i*150);alert2("🛸 INVASIÓN")}});
 setInterval(()=>{const l=$("#logo");l.classList.add("glitch");setTimeout(()=>l.classList.remove("glitch"),180)},4500);
-
 tabs();render();
-if(location.hash.startsWith("#n"))setTimeout(()=>openN(+location.hash.slice(2)),1800);
+if(location.hash.startsWith("#n"))setTimeout(()=>openN(+location.hash.slice(2)),1500);
 </script></body></html>
